@@ -29,7 +29,8 @@
     ],
     "cSpell.ignoreWords": [
         "igbpyutils",
-        "venv",
+        "mysync",
+        "venv"
     ],
 }
 /* vim: set filetype=javascript ts=4 sw=4 expandtab : */
