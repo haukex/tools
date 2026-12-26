@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "haukex-tools"
 description = "Hauke's Tools"
-version = "0.0.1"
+version = "0.0.2"
 authors = [ { name="Hauke D", email="haukex@zero-g.net" } ]
 # https://spdx.org/licenses/
 license = "GPL-3.0-or-later"

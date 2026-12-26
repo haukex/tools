@@ -99,7 +99,7 @@ the_files = (  # Common files
     FileEntry(src='.perlcriticrc'),
     FileEntry(src='.perltidyrc'),
     FileEntry(src='.screenrc'),
-    #TODO: create directories (the following and ~/bin)
+    #TODO: create directories
     FileEntry(src='config_git_ignore', dst='~/.config/git/ignore'),
 ))
 
