@@ -66,6 +66,7 @@ script-files = [
     "scripts/enctool",
     "scripts/relink",
     "scripts/smartunpack",
+    "scripts/csvmerge",
 ]
 
 [project.scripts]

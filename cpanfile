@@ -17,6 +17,11 @@ requires 'Archive::Zip', '>= 1.68';
 requires 'String::LCSS', '>= 1.00';
 requires 'Text::CleanFragment', '>= 0.08';
 
+requires 'Data::Compare', '>= 1.29';
+requires 'Data::Dump', '>= 1.28';
+requires 'Text::CSV', '>= 2.06';
+requires 'Text::CSV_XS', '>= 1.65';
+
 on test => sub {
 	requires 'App::Prove';
 	requires 'Test::More';

@@ -1,7 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 
-# Intended to be run *inside* the Docker images to install packages
+if [[ ! -f /.dockerenv ]]; then  # not a perfect guard, but good enough
+    echo "ERROR: This script must be run *inside* the Docker images to install packages" >&2
+    exit 1
+fi
 
 # shellcheck source=/dev/null
 source /etc/os-release

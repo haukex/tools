@@ -20,6 +20,8 @@ my @scripts = (
     catfile($FindBin::Bin, 'relink.t'),
     catfile($SCRIPTS, 'smartunpack'),
     catfile($FindBin::Bin, 'smartunpack.t'),
+    catfile($SCRIPTS, 'csvmerge'),
+    catfile($FindBin::Bin, 'csvmerge.t'),
 );
 for my $script (@scripts) {
     is system($^X, '-c', $script), 0, "$script syntax";
