@@ -1,13 +1,15 @@
 Hauke's Tools
 -------------
 
-A collection of small, general-purpose command-line utilities that I use in my daily software development work. Originally written for my own use, these tools might also be useful to other developers, particularly contributors to my open-source projects.
+A collection of small, mostly-general-purpose command-line utilities that I use in my daily software development work. Originally written for my own use, these tools might also be useful to other developers, particularly contributors to my open-source projects.
+
+Install via `haukex-tools@git+https://github.com/haukex/tools.git@main` (or a specific tag instead of `main`).
 
 
 Author, Copyright, and License
 ------------------------------
 
-Copyright (c) 2026 Hauke Daempfling <haukex@zero-g.net>, partially developed
+Copyright (c) 2023-2026 Hauke Daempfling <haukex@zero-g.net>, partially developed
 at the Leibniz Institute of Freshwater Ecology and Inland Fisheries (IGB),
 Berlin, Germany, <https://www.igb-berlin.de/>
 
