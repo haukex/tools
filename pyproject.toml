@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "haukex-tools"
 description = "Hauke's Tools"
-version = "0.0.6"
+version = "0.0.7"
 authors = [ { name="Hauke D", email="haukex@zero-g.net" } ]
 # https://spdx.org/licenses/
 license = "GPL-3.0-or-later"
@@ -63,6 +63,8 @@ script-files = [
     "scripts/ccat",
     "scripts/cdiff",
     "scripts/follow",
+    "scripts/enctool",
+    "scripts/relink",
 ]
 
 [project.scripts]

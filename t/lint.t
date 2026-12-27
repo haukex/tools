@@ -14,6 +14,10 @@ my @scripts = (
     catfile($FindBin::Bin, $FindBin::Script),
     catfile($SCRIPTS, 'follow'),
     catfile($SCRIPTS, 'shrink'),
+    catfile($SCRIPTS, 'enctool'),
+    catfile($FindBin::Bin, 'enctool.t'),
+    catfile($SCRIPTS, 'relink'),
+    catfile($FindBin::Bin, 'relink.t'),
 );
 for my $script (@scripts) {
     is system($^X, '-c', $script), 0, "$script syntax";
