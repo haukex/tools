@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "haukex-tools"
 description = "Hauke's Tools"
-version = "0.0.5"
+version = "0.0.6"
 authors = [ { name="Hauke D", email="haukex@zero-g.net" } ]
 # https://spdx.org/licenses/
 license = "GPL-3.0-or-later"
@@ -41,7 +41,7 @@ dev = [
     "setuptools >= 77.0.0",
     "igbpyutils >= 1.0.2",
     "simple-perms >= 1.0.0 ; sys_platform != 'win32'",
-    "coverage[toml] == 7.18.0",
+    "coverage[toml] == 7.18.1",
     "coverage-simple-excludes == 1.1.1",
     "pylint == 4.2.1",
     "mypy == 2.5.0",

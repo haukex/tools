@@ -1,6 +1,6 @@
 # https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
 # This file is based on https://github.com/haukex/my-py-template/blob/main/.github/workflows/tests.yml
-name: Full Python Tests, Lint, and Coverage (all versions and OSes)
+name: Full Perl and Python Tests, Lint, and Coverage (all versions and OSes)
 on:
   push:
     # only on commits, not on tags
@@ -8,7 +8,7 @@ on:
       - '**'
   pull_request:
 jobs:
-  tests:
+  py-tests:
     name: CPython ${{ matrix.python-version }} on ${{ matrix.os }}
     # Reminder: Keep in sync with dev/local-actions.sh
     strategy:
@@ -45,4 +45,24 @@ jobs:
         run: make nix-checks bash-tests shellcheck
       - name: Tests and Coverage
         run: make coverage
+  perl-tests:
+    name: Perl ${{ matrix.perl_ver }}
+    strategy:
+      fail-fast: false
+      matrix:
+        perl_ver:
+          # https://sources.debian.org/src/perl/ and https://hub.docker.com/_/perl/tags
+          - 5.16-stretch
+          - 5.24-stretch
+          - 5.28-buster
+          - 5.32-bullseye
+          - 5.36-bookworm
+          - 5.40-trixie
+    runs-on: ubuntu-latest
+    container:
+      image: perl:${{ matrix.perl_ver }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: cpanm --installdeps --notest .
+      - run: make perl-tests
 # spell-checker: ignore shellcheck installdeps pyproject

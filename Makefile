@@ -12,8 +12,8 @@ perm_checks = ./* .gitignore .vscode .github
 PYTHON3BIN = python
 
 .PHONY: help tasklist installdeps test build-check outdated
-.PHONY: smoke-checks nix-checks shellcheck ver-checks coverage unittest clean
-test:   smoke-checks bash-tests nix-checks shellcheck ver-checks coverage  ## Run all tests
+.PHONY: smoke-checks bash-tests perl-tests nix-checks shellcheck ver-checks coverage unittest clean
+test:   smoke-checks bash-tests perl-tests nix-checks shellcheck ver-checks coverage  ## Run all tests
 # Reminder: If the `test` target changes, make the appropriate changes to .github/workflows/tests.yml
 
 # spell-checker: ignore txts tasklist installdeps shellcheck FSTYPE MJSON OSTYPE devpod euxo pythonpath rcfile sdist
@@ -26,6 +26,10 @@ SHELL = /bin/bash
 bash-tests:
 	@set -euxo pipefail
 	shellcheck scripts/git-allclean scripts/show scripts/ccat scripts/cdiff scripts/cliptextonly.sh
+
+perl-tests:
+	@set -euxo pipefail
+	TZ="Europe/Berlin" LC_ALL="C.UTF-8" prove -v
 
 clean:
 	@set -uxo pipefail
@@ -61,7 +65,7 @@ installdeps:  ## Install project dependencies
 	# Note `--editable .` only installs this project as editable, not all deps. It also installs the project's dependencies.
 	$(PYTHON3BIN) -m pip install --upgrade --upgrade-strategy=eager --no-warn-script-location --editable . --group dev
 	# other examples: git lfs install / npm ci
-	cpanm --installdeps .
+	cpanm --installdeps . || echo "WARNING: cpanm FAILED!"
 
 smoke-checks:  ## Basic smoke tests
 	@set -euxo pipefail

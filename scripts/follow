@@ -1,7 +1,7 @@
 #!/usr/bin/env perl
 ## no critic (RequireUseStrict, RequireUseWarnings)
-use Shell::Tools::Extra Shell=>[ 'which', [xfile=>'file'] ];
-use warnings FATAL=>'IPC::Run3::Shell';
+use local::lib;
+use Shell::Tools::Extra Shell=>[ ':FATAL', 'which', [xfile=>'file'] ];
 use autodie qw/chdir readlink/;
 
 =head1 ABOUT
@@ -48,3 +48,24 @@ while (1) {
     -l $fn or last;
     $fn = readlink $fn;
 }
+
+=head1 AUTHOR, COPYRIGHT, AND LICENSE
+
+Copyright (c) 2011-2026 Hauke Daempfling (haukex@zero-g.net), partially developed
+at the Leibniz Institute of Freshwater Ecology and Inland Fisheries (IGB),
+Berlin, Germany, L<http://www.igb-berlin.de/>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see L<http://www.gnu.org/licenses/>.
+
+=cut

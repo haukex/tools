@@ -14,14 +14,15 @@ See also [my `.dotfiles` Readme](https://github.com/haukex/dotfiles/blob/main/RE
 Installation
 ------------
 
-- `cpanm --installdeps https://github.com/haukex/tools.git@main` (use a specific tag instead of `main` if you like, here and in the next command)
-- `python -m pip install --upgrade --upgrade-strategy=eager --user --break-system-packages haukex-tools@git+https://github.com/haukex/tools.git@main` (outside of a venv)
+- `cpanm --installdeps "https://github.com/haukex/tools.git@main"` (use a specific tag instead of `main` if you like, here and in the next command)
+- `python -m pip install --upgrade --upgrade-strategy=eager --user --break-system-packages "haukex-tools@git+https://github.com/haukex/tools.git@main"` (outside of a venv)
+- Optional: see the notes in `scripts/cliptextonly.sh` and `scripts/shrink` on how to set those up.
 
 
 Author, Copyright, and License
 ------------------------------
 
-Copyright (c) 2023-2026 Hauke Daempfling <haukex@zero-g.net>, partially developed
+Copyright (c) 2011-2026 Hauke Daempfling <haukex@zero-g.net>, partially developed
 at the Leibniz Institute of Freshwater Ecology and Inland Fisheries (IGB),
 Berlin, Germany, <https://www.igb-berlin.de/>
 
