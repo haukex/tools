@@ -18,7 +18,7 @@ test:   smoke-checks bash-tests nix-checks shellcheck ver-checks coverage  ## Ru
 
 # spell-checker: ignore txts tasklist installdeps shellcheck FSTYPE MJSON OSTYPE devpod euxo pythonpath rcfile sdist
 # spell-checker: ignore igbpyutils ipynb msys mypy noheadings notruncate pipefail pycache pylint pyproject vfat pathlib
-# spell: ignore allclean
+# spell: ignore allclean ccat cdiff cliptextonly cpanm
 
 SHELL = /bin/bash
 .ONESHELL:  # each recipe is executed as a single script
@@ -61,6 +61,7 @@ installdeps:  ## Install project dependencies
 	# Note `--editable .` only installs this project as editable, not all deps. It also installs the project's dependencies.
 	$(PYTHON3BIN) -m pip install --upgrade --upgrade-strategy=eager --no-warn-script-location --editable . --group dev
 	# other examples: git lfs install / npm ci
+	cpanm --installdeps .
 
 smoke-checks:  ## Basic smoke tests
 	@set -euxo pipefail
