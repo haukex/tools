@@ -12,6 +12,11 @@ requires 'File::Find::Rule';
 requires 'IPC::Run3::Shell', '>= 0.58';
 requires 'Shell::Tools::Extra', '== 0.04';
 
+requires 'Archive::Extract', '>= 0.90';
+requires 'Archive::Zip', '>= 1.68';
+requires 'String::LCSS', '>= 1.00';
+requires 'Text::CleanFragment', '>= 0.08';
+
 on test => sub {
 	requires 'App::Prove';
 	requires 'Test::More';

@@ -65,6 +65,7 @@ script-files = [
     "scripts/follow",
     "scripts/enctool",
     "scripts/relink",
+    "scripts/smartunpack",
 ]
 
 [project.scripts]

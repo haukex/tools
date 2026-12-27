@@ -18,6 +18,8 @@ my @scripts = (
     catfile($FindBin::Bin, 'enctool.t'),
     catfile($SCRIPTS, 'relink'),
     catfile($FindBin::Bin, 'relink.t'),
+    catfile($SCRIPTS, 'smartunpack'),
+    catfile($FindBin::Bin, 'smartunpack.t'),
 );
 for my $script (@scripts) {
     is system($^X, '-c', $script), 0, "$script syntax";

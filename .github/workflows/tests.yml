@@ -47,24 +47,27 @@ jobs:
         run: make coverage
   perl-tests:
     name: Perl ${{ matrix.perl_ver }}
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         perl_ver:
-          - 5.16-buster  # lowest tested/supported Perl version
+          - 5.16-stretch  # lowest supported Perl version
           # https://sources.debian.org/src/perl/ and https://hub.docker.com/_/perl/tags
-          #- 5.24-stretch  # stretch doesn't seem to work with actions/checkout
+          - 5.24-stretch
           - 5.28-buster
           - 5.32-bullseye
           - 5.36-bookworm
           - 5.40-trixie
-    runs-on: ubuntu-latest
     container:
       image: perl:${{ matrix.perl_ver }}
     steps:
       - uses: actions/checkout@v7
-      # Remember to keep in sync with t/perl_tests_in_docker.sh
-      - run: cpanm --notest local::lib
-      - run: cpanm --installdeps --notest .
-      - run: make perl-tests
+        with:
+          persist-credentials: false
+      - name: Run tests in Docker
+        # Remember to keep in sync with t/perl_tests_in_docker.sh
+        run: |
+          docker run --rm --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/usr/src/app" -w /usr/src/app "perl:${{ matrix.perl_ver }}" \
+            sh -c 't/docker_apt_get.sh p7zip-full && cpanm --notest local::lib && cpanm --installdeps --notest . && make perl-tests'
 # spell-checker: ignore shellcheck installdeps pyproject
