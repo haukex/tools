@@ -13,14 +13,19 @@ PYTHON3BIN = python
 
 .PHONY: help tasklist installdeps test build-check outdated
 .PHONY: smoke-checks nix-checks shellcheck ver-checks coverage unittest clean
-test:   smoke-checks nix-checks shellcheck ver-checks coverage  ## Run all tests
+test:   smoke-checks bash-tests nix-checks shellcheck ver-checks coverage  ## Run all tests
 # Reminder: If the `test` target changes, make the appropriate changes to .github/workflows/tests.yml
 
 # spell-checker: ignore txts tasklist installdeps shellcheck FSTYPE MJSON OSTYPE devpod euxo pythonpath rcfile sdist
 # spell-checker: ignore igbpyutils ipynb msys mypy noheadings notruncate pipefail pycache pylint pyproject vfat pathlib
+# spell: ignore allclean
 
 SHELL = /bin/bash
 .ONESHELL:  # each recipe is executed as a single script
+
+bash-tests:
+	@set -euxo pipefail
+	shellcheck scripts/git-allclean
 
 clean:
 	@set -uxo pipefail

@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# This script is a little more limited than mysync: the config file is fixed,
+# and tilde expansion is limited to `~/` (no bare `~`, `~username/foo`, etc.)
+while IFS= read -r repo || [[ -n $repo ]]; do
+    [[ $repo =~ ^[[:space:]]*($|#) ]] && continue
+    repo="${repo/#\~\//"$HOME"/}"
+    printf '%s\n' "$repo"
+    git -C "$repo" gc --quiet --aggressive --prune=all
+    git -C "$repo" repack -qad
+    git -C "$repo" fsck --full --strict --no-progress
+done < ~/.git-mysync

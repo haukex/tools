@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "haukex-tools"
 description = "Hauke's Tools"
-version = "0.0.2"
+version = "0.0.3"
 authors = [ { name="Hauke D", email="haukex@zero-g.net" } ]
 # https://spdx.org/licenses/
 license = "GPL-3.0-or-later"
@@ -28,6 +28,8 @@ classifiers = [
     "Operating System :: Microsoft :: Windows",
     "Operating System :: MacOS :: MacOS X",
 ]
+
+# spell: ignore allclean termcolor
 
 dependencies = [
     "igbpyutils >= 1.0.2",
@@ -54,7 +56,7 @@ dev = [
 
 [tool.setuptools]
 packages = ["haukex_tools"]
-# script-files = ["scripts/my-bash-tool", "scripts/my-perl-tool"]
+script-files = ["scripts/git-allclean"]
 
 [project.scripts]
 # script-name = "package.name:function"
