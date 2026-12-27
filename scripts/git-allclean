@@ -1,4 +1,5 @@
 #!/bin/bash
+#set -euo pipefail  # intentionally not used here to continue after errors
 
 # This script is a little more limited than mysync: the config file is fixed,
 # and tilde expansion is limited to `~/` (no bare `~`, `~username/foo`, etc.)

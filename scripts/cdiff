@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+
+diff_for_display() {
+    local status=0
+    diff --unified --minimal "$@" || status=$?
+    # 1 = differences found (normal), 141 = SIGPIPE (pager closed early)
+    if (( status == 1 || status == 141 )); then return 0; fi
+    return "$status"
+}
+
+# https://pygments.org/docs/cmdline/
+# -s = process line-by-line; tabsize expands tabs
+# style=native is for 256+ colors, otherwise bg=dark is used
+
+diff_for_display "$@" |
+    PYTHONUNBUFFERED=1 pygmentize -s -l diff -O style=native,bg=dark,tabsize=4 |
+    less --no-init --RAW-CONTROL-CHARS --quit-if-one-screen

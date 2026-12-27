@@ -25,7 +25,7 @@ SHELL = /bin/bash
 
 bash-tests:
 	@set -euxo pipefail
-	shellcheck scripts/git-allclean
+	shellcheck scripts/git-allclean scripts/show scripts/ccat scripts/cdiff
 
 clean:
 	@set -uxo pipefail

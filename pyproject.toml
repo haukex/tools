@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "haukex-tools"
 description = "Hauke's Tools"
-version = "0.0.3"
+version = "0.0.4"
 authors = [ { name="Hauke D", email="haukex@zero-g.net" } ]
 # https://spdx.org/licenses/
 license = "GPL-3.0-or-later"
@@ -34,6 +34,7 @@ classifiers = [
 dependencies = [
     "igbpyutils >= 1.0.2",
     "termcolor >= 3.4.0",
+    "pygments >= 2.18.0",
 ]
 [dependency-groups]
 dev = [
@@ -56,7 +57,12 @@ dev = [
 
 [tool.setuptools]
 packages = ["haukex_tools"]
-script-files = ["scripts/git-allclean"]
+script-files = [
+    "scripts/git-allclean",
+    "scripts/show",
+    "scripts/ccat",
+    "scripts/cdiff",
+]
 
 [project.scripts]
 # script-name = "package.name:function"

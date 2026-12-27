@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+
+less --no-init --RAW-CONTROL-CHARS --quit-if-one-screen "$@"

@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+
+# https://pygments.org/docs/cmdline/
+# -g = guess language; tabsize expands tabs
+# stripnl=False preserves leading and trailing blank lines
+# style=native is for 256+ colors, otherwise bg=dark is used
+
+PYTHONUNBUFFERED=1 pygmentize -g -O style=native,bg=dark,tabsize=4,stripnl=False -- "$@" |
+    less --no-init --RAW-CONTROL-CHARS --quit-if-one-screen
