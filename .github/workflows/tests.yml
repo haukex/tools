@@ -59,8 +59,6 @@ jobs:
           - 5.32-bullseye
           - 5.36-bookworm
           - 5.40-trixie
-    container:
-      image: perl:${{ matrix.perl_ver }}
     steps:
       - uses: actions/checkout@v7
         with:
