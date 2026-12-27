@@ -62,7 +62,8 @@ jobs:
     container:
       image: perl:${{ matrix.perl_ver }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install liblocal-lib-perl
       - run: cpanm --installdeps --notest .
       - run: make perl-tests
 # spell-checker: ignore shellcheck installdeps pyproject
