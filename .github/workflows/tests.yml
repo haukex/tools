@@ -51,9 +51,9 @@ jobs:
       fail-fast: false
       matrix:
         perl_ver:
+          - 5.16-buster  # lowest tested/supported Perl version
           # https://sources.debian.org/src/perl/ and https://hub.docker.com/_/perl/tags
-          - 5.16-buster
-          #- 5.24-stretch  # doesn't seem to work with actions/checkout
+          #- 5.24-stretch  # stretch doesn't seem to work with actions/checkout
           - 5.28-buster
           - 5.32-bullseye
           - 5.36-bookworm
@@ -63,6 +63,7 @@ jobs:
       image: perl:${{ matrix.perl_ver }}
     steps:
       - uses: actions/checkout@v7
+      # Remember to keep in sync with t/perl_tests_in_docker.sh
       - run: cpanm --notest local::lib
       - run: cpanm --installdeps --notest .
       - run: make perl-tests

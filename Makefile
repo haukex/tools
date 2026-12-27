@@ -23,12 +23,13 @@ test:   smoke-checks bash-tests perl-tests nix-checks shellcheck ver-checks cove
 SHELL = /bin/bash
 .ONESHELL:  # each recipe is executed as a single script
 
-bash-tests:
+bash-tests:  ## Run shellcheck on bash scripts
 	@set -euxo pipefail
-	shellcheck scripts/git-allclean scripts/show scripts/ccat scripts/cdiff scripts/cliptextonly.sh
+	# note the "shellcheck" target already finds and checks all *.sh files
+	shellcheck scripts/git-allclean scripts/show scripts/ccat scripts/cdiff
 
-perl-tests:
-	@set -euxo pipefail
+perl-tests:  ## Run perl tests
+	@set -euo pipefail
 	TZ="Europe/Berlin" LC_ALL="C.UTF-8" prove -v
 
 clean:

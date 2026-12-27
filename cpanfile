@@ -1,5 +1,7 @@
 # cpanm --installdeps .
 
+requires 'IPC::System::Simple';  # for autodie system
+
 # The following 5 are "recommends" dependencies of Shell::Tools::Extra,
 # unfortunately we have to specify them manually here.
 # https://metacpan.org/release/HAUKEX/Shell-Tools-0.04/source/Makefile.PL#L25
