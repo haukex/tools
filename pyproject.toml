@@ -70,6 +70,7 @@ script-files = [
     "scripts/csvmerge",
     "scripts/git-find-repos",
     "scripts/git-logs-range",
+    "scripts/asciitable",
 ]
 
 [project.scripts]

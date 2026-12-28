@@ -22,6 +22,7 @@ my @scripts = (
     catfile($FindBin::Bin, 'smartunpack.t'),
     catfile($SCRIPTS, 'csvmerge'),
     catfile($FindBin::Bin, 'csvmerge.t'),
+    catfile($SCRIPTS, 'asciitable'),
 );
 for my $script (@scripts) {
     is system($^X, '-c', $script), 0, "$script syntax";
