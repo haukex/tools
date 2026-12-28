@@ -6,8 +6,10 @@ A collection of small, mostly-general-purpose command-line utilities that I use 
 Dependencies
 ------------
 
-- Python 3.11+
+- Bash, Perl ≥5.16, Python ≥3.11
 - `sudo apt install curl git python-is-python3 python3-pip cpanminus liblocal-lib-perl libio-socket-ssl-perl perl-doc`
+
+Many of these tools should also work on Windows in Git Bash, though they are less extensively tested there.
 
 See also [my `.dotfiles` Readme](https://github.com/haukex/dotfiles/blob/main/README.md) as well as my [various notes on my development environment](https://github.com/haukex/toolshed/tree/main/notes).
 
@@ -15,8 +17,9 @@ Installation
 ------------
 
 - `cpanm --installdeps "https://github.com/haukex/tools.git@main"` (use a specific tag instead of `main` if you like, here and in the next command)
+  - Note that if these Perl dependencies fail to install, the following command will still install all of the scripts; some of the Perl scripts just won't work.
 - `python -m pip install --upgrade --upgrade-strategy=eager --user --break-system-packages "haukex-tools@git+https://github.com/haukex/tools.git@main"` (outside of a venv)
-- Optional: see the notes in `scripts/cliptextonly.sh` and `scripts/shrink` on how to set those up.
+- Optional: see the notes in [`cliptextonly.sh`](./scripts/cliptextonly.sh) and [`shrink`](./scripts/shrink) on how to set those up.
 
 
 Author, Copyright, and License
