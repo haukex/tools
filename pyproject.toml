@@ -71,6 +71,7 @@ script-files = [
     "scripts/git-find-repos",
     "scripts/git-logs-range",
     "scripts/asciitable",
+    "scripts/linux-py-install",
 ]
 
 [project.scripts]
