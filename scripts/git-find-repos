@@ -6,13 +6,13 @@ export LC_ALL=C
 
 # This file is AI-generated and human-proofread.
 
-usage() { printf 'Usage: %s [-0] [--] [directory]\n' "${0##*/}"; }
+usage() { printf 'Usage: %s [-h] [-0] [--] [directory]\n' "${0##*/}"; }
 
 sep='\n'
-while getopts ':0h' option; do
+while getopts 'h0' option; do
     case $option in
-        0) sep='\0' ;;
         h) usage; exit 0 ;;
+        0) sep='\0' ;;
         *) usage >&2; exit 2 ;;
     esac
 done

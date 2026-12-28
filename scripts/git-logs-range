@@ -7,20 +7,20 @@ set -euo pipefail
 # This file is AI-generated and human-proofread.
 
 usage() {
-    printf 'Usage: %s [-0] [-a AFTER] [-b BEFORE] [--] [REPO ...]\n' "${0##*/}"
+    printf 'Usage: %s [-h] [-0] [-a AFTER] [-b BEFORE] [--] [REPO ...]\n' "${0##*/}"
     printf 'Specify -a, -b, or both, using dates accepted by "git log".\n'
     printf 'Without REPOs, read paths from STDIN, one per line, or NUL-separated with -0.\n'
 }
 
 sep=$'\n'
 dates=()
-while getopts ':0a:b:h' option; do
+while getopts 'h0a:b:' option; do
     if [[ $option == [ab] && -z $OPTARG ]]; then usage >&2; exit 2; fi
     case $option in
+        h) usage; exit 0 ;;
         0) sep='' ;;
         a) dates+=("--after=$OPTARG") ;;
         b) dates+=("--before=$OPTARG") ;;
-        h) usage; exit 0 ;;
         *) usage >&2; exit 2 ;;
     esac
 done

@@ -1,0 +1,33 @@
+#!/bin/bash
+set -euo pipefail
+
+# Get all of the user's repo URLs (or names) from the GitHub API using `gh`.
+# (Also, hint: https://pypi.org/project/gh2md/)
+
+usage() { printf 'Usage: %s [-h] [-n] [-0]\n' "${0##*/}"; }
+usage_err() { usage >&2; exit 2; }
+
+jq_f='.[].clone_url // error("no clone_url?")'
+jq_opt='--raw-output'
+while getopts 'hn0' opt; do
+    case "$opt" in
+        h) usage; exit 0 ;;
+        n) jq_f='.[].full_name // error("no full_name?")' ;;
+        0) jq_opt='--raw-output0' ;;
+        *) usage_err ;;
+    esac
+done
+shift $((OPTIND-1))
+(( $# )) && usage_err
+
+# https://github.com/cli/cli/blob/trunk/docs/install_linux.md#debian
+if [[ "$( gh auth status --json hosts | jq -r '.hosts."github.com" | length' )" != "1" ]]; then
+    echo "gh not logged in, or multiple logins to github.com? Check \`gh auth status\`" >&2
+    exit 1
+fi
+
+# https://docs.github.com/en/rest/repos/repos?apiVersion=2026-03-10#list-repositories-for-the-authenticated-user
+gh api --paginate \
+    -H "Accept: application/vnd.github+json" \
+    -H "X-GitHub-Api-Version: 2026-03-10" \
+    "/user/repos" | jq "$jq_opt" "$jq_f"

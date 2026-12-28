@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "haukex-tools"
 description = "Hauke's Tools"
-version = "0.0.9"
+version = "0.0.10"
 authors = [ { name="Hauke D", email="haukex@zero-g.net" } ]
 # https://spdx.org/licenses/
 license = "GPL-3.0-or-later"
@@ -73,6 +73,8 @@ script-files = [
     "scripts/git-logs-range",
     "scripts/asciitable",
     "scripts/linux-py-install",
+    "scripts/gh-user-repos",
+    "scripts/glab-user-repos",
 ]
 
 [project.scripts]

@@ -7,7 +7,7 @@ Dependencies
 ------------
 
 - Bash, Perl ≥5.16, Python ≥3.11
-- `sudo apt install curl git python-is-python3 python3-pip cpanminus liblocal-lib-perl libio-socket-ssl-perl perl-doc p7zip-full`
+- `sudo apt install curl git python-is-python3 python3-pip cpanminus liblocal-lib-perl libio-socket-ssl-perl perl-doc p7zip-full jq`
 
 Many of these tools should also work on Windows in Git Bash, though they are less extensively tested there.
 
