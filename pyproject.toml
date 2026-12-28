@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "haukex-tools"
 description = "Hauke's Tools"
-version = "0.0.8"
+version = "0.0.9"
 authors = [ { name="Hauke D", email="haukex@zero-g.net" } ]
 # https://spdx.org/licenses/
 license = "GPL-3.0-or-later"
@@ -68,6 +68,7 @@ script-files = [
     "scripts/relink",
     "scripts/smartunpack",
     "scripts/csvmerge",
+    "scripts/git-find-repos",
 ]
 
 [project.scripts]

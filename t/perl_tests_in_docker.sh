@@ -4,8 +4,8 @@ cd -- "$( dirname -- "${BASH_SOURCE[0]}" )"/..
 
 # This script should mirror what the GitHub Action runners do.
 
-perl -wM5.014 -MCPAN::Meta::YAML=Load -0777 -ne \
-    'print "$_\0" for @{Load($_)->{jobs}{"perl-tests"}{strategy}{matrix}{perl_ver}}' \
+perl -wM5.014 -MCPAN::Meta::YAML=Load -l0n0777e \
+    'print for @{Load($_)->{jobs}{"perl-tests"}{strategy}{matrix}{perl_ver}}' \
     .github/workflows/tests.yml |
 while IFS= read -r -d '' perl_tag; do
     docker run --rm --mount type=bind,src=.,dst=/usr/src/app -w /usr/src/app "perl:$perl_tag" \

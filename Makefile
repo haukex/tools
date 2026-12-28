@@ -23,10 +23,11 @@ test:   smoke-checks bash-tests perl-tests nix-checks shellcheck ver-checks cove
 SHELL = /bin/bash
 .ONESHELL:  # each recipe is executed as a single script
 
-bash-tests:  ## Run shellcheck on bash scripts
+bash-tests:  ## Test and lint Bash scripts
 	@set -euxo pipefail
+	t/git-find-repos.test.sh
 	# note the "shellcheck" target already finds and checks all *.sh files
-	shellcheck scripts/git-allclean scripts/show scripts/ccat scripts/cdiff
+	cd scripts && shellcheck git-allclean show ccat cdiff git-find-repos
 
 perl-tests:  ## Run perl tests
 	@set -euo pipefail
