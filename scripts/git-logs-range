@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Show logs for repositories with commits in the given date range.
+# Example: git-find-repos -0 ~/code | git-logs-range -0 -a '1 week ago' -b yesterday
+
+# This file is AI-generated and human-proofread.
+
+usage() {
+    printf 'Usage: %s [-0] [-a AFTER] [-b BEFORE] [--] [REPO ...]\n' "${0##*/}"
+    printf 'Specify -a, -b, or both, using dates accepted by "git log".\n'
+    printf 'Without REPOs, read paths from STDIN, one per line, or NUL-separated with -0.\n'
+}
+
+sep=$'\n'
+dates=()
+while getopts ':0a:b:h' option; do
+    if [[ $option == [ab] && -z $OPTARG ]]; then usage >&2; exit 2; fi
+    case $option in
+        0) sep='' ;;
+        a) dates+=("--after=$OPTARG") ;;
+        b) dates+=("--before=$OPTARG") ;;
+        h) usage; exit 0 ;;
+        *) usage >&2; exit 2 ;;
+    esac
+done
+shift $((OPTIND-1))
+if (( ${#dates[@]} == 0 )); then usage >&2; exit 2; fi
+
+if (( $# )); then
+    # Feed explicit paths to the same loop, preserving even embedded newlines.
+    sep=''
+    exec < <(printf '%s\0' "$@")
+fi
+
+unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_INDEX_FILE
+git --version >/dev/null || exit 1
+
+base=$PWD
+printed=0
+while IFS= read -r -d "$sep" repo || [[ -n $repo ]]; do
+    # Resolve relative paths from the original directory, even after changing into a repository.
+    [[ -n $repo ]] || continue
+    [[ $repo == /* ]] || repo=$base/$repo
+    [[ -d $repo ]] || continue
+    cd -P -- "$repo" || exit 1
+    # Target the checkout or bare repository itself so Git cannot discover a parent.
+    if [[ -e .git ]]; then git_dir=.git; else git_dir=.; fi
+
+    # Check for one matching commit before printing a heading. An unborn HEAD has none.
+    first=$(git --git-dir="$git_dir" rev-list -1 "${dates[@]}" HEAD -- 2>/dev/null) || continue
+    [[ -n $first ]] || continue
+
+    if (( printed )); then
+        printf '\n%s\n\n' '--------------------------------------------------------------------------------'
+    fi
+    printf '# Git Logs for Repository "%s"\n\n' "${PWD##*/}"
+    git --no-pager --git-dir="$git_dir" log "${dates[@]}" \
+        --stat --summary --decorate --find-renames --find-copies --find-copies-harder --minimal --ignore-all-space
+    printed=1
+done

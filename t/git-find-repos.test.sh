@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# This file is AI-generated.
+
 # Use a predictable sort order and ignore system and user Git configuration.
 export LC_ALL=C GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
 # Prevent inherited shell and Git settings from redirecting commands outside the test directory.

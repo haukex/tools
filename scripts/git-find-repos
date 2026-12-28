@@ -4,6 +4,8 @@ export LC_ALL=C
 
 # Print absolute paths of checkout roots and bare repositories.
 
+# This file is AI-generated and human-proofread.
+
 usage() { printf 'Usage: %s [-0] [--] [directory]\n' "${0##*/}"; }
 
 sep='\n'
