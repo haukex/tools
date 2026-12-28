@@ -76,6 +76,7 @@ script-files = [
 # script-name = "package.name:function"
 git-mysync = "haukex_tools.git_mysync:main"
 haukex-dotfiles-apply = "haukex_tools.dotfiles_apply:main"
+py-source-urls = "haukex_tools.py_source_urls:main"
 
 [project.urls]
 "Repository" = "https://github.com/haukex/tools"
