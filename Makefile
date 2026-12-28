@@ -28,7 +28,7 @@ bash-tests:  ## Test and lint Bash scripts
 	t/git-find-repos.test.sh
 	t/git-logs-range.test.sh
 	# note the "shellcheck" target already finds and checks all *.sh files
-	cd scripts && shellcheck git-allclean show ccat cdiff git-find-repos git-logs-range linux-py-install
+	cd scripts && shellcheck git-allclean show ccat cdiff git-find-repos git-logs-range linux-py-install gnome-terminal-theme-switch
 
 perl-tests:  ## Run perl tests
 	@set -euo pipefail
