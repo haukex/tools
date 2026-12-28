@@ -34,6 +34,10 @@ use FindBin;
 use File::Spec::Functions qw/ file_name_is_absolute rel2abs catfile updir /;
 use Test::More;
 
+BEGIN {
+	plan skip_all=>"these tests don't run on MSWin32" if $^O eq 'MSWin32';
+}
+
 use Carp;
 use File::Basename 'fileparse';
 use File::Temp qw/ tempdir /;

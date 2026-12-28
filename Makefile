@@ -33,7 +33,11 @@ bash-tests:  ## Test and lint Bash scripts
 
 perl-tests:  ## Run perl tests
 	@set -euo pipefail
-	TZ="Europe/Berlin" LC_ALL="C.UTF-8" prove -v
+	if [[ "$$OSTYPE" =~ ^(msys|cygwin)$$ ]]; then  # e.g. Git bash on Windows
+		TZ="Europe/Berlin" prove -v
+	else
+		TZ="Europe/Berlin" LC_ALL="C.UTF-8" prove -v
+	fi
 
 clean:
 	@set -uxo pipefail

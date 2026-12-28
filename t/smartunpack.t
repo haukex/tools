@@ -33,6 +33,7 @@ my $VERBOSE = 0;
 use Path::Class ();
 use FindBin;
 use IPC::Run3::Shell qw/:FATAL :run/;
+use File::Spec::Functions qw/catfile/;
 
 use Archive::Zip qw/AZ_OK/;
 use Archive::Tar; # handles gzip and bzip2
@@ -43,6 +44,8 @@ my $uut = Path::Class::Dir->new($FindBin::Bin)->parent
 
 my $tempdir = Path::Class::tempdir(TMPDIR=>1,
 	TEMPLATE=>'smartunpack_tests_XXXXXXXXXX', CLEANUP=>1);
+
+my $SEP = catfile('','');
 
 my $_cur_targ; # ugly global var hack
 sub dotest {
@@ -66,7 +69,7 @@ sub dotest {
 			my $found = shift;
 			return if $found eq $targ;
 			my $name = $found->relative($targ)->stringify;
-			$name .= '/' if $found->is_dir; #TODO Later: this will all only work on *NIX for now
+			$name .= $SEP if $found->is_dir;
 			push @got, $name;
 		} );
 	@got = sort @got;
@@ -80,8 +83,8 @@ sub dotest {
 	$zip->addString('Bar!', 'bar.txt');
 	$zip->addString('Quz!', 'quz.txt');
 	$zip->writeToFileNamed("$f")==AZ_OK or die "zip error";
-	my @exp = qw{ justplainfiles/ justplainfiles/foo.txt justplainfiles/bar.txt
-		justplainfiles/quz.txt };
+	my @exp = ( 'justplainfiles'.$SEP, catfile('justplainfiles','foo.txt'),
+		catfile('justplainfiles','bar.txt'), catfile('justplainfiles','quz.txt') );
 	dotest($f,\@exp);
 }
 
@@ -90,7 +93,7 @@ sub dotest {
 	my $zip = Archive::Zip->new();
 	$zip->addString('Foobar!', 'foo.txt');
 	$zip->writeToFileNamed("$f")==AZ_OK or die "zip error";
-	my @exp = qw{ oneplainfile/ oneplainfile/foo.txt };
+	my @exp = ( 'oneplainfile'.$SEP, catfile('oneplainfile','foo.txt') );
 	dotest($f,\@exp);
 }
 
@@ -101,8 +104,8 @@ sub dotest {
 	$zip->addString('Bar!', 'onedirsamename/bar.txt');
 	$zip->addString('Quz!', 'onedirsamename/quz.txt');
 	$zip->writeToFileNamed("$f")==AZ_OK or die "zip error";
-	my @exp = qw{ onedirsamename/ onedirsamename/foo.txt onedirsamename/bar.txt
-		onedirsamename/quz.txt };
+	my @exp = ( 'onedirsamename'.$SEP, catfile('onedirsamename','foo.txt'),
+		catfile('onedirsamename','bar.txt'), catfile('onedirsamename','quz.txt') );
 	dotest($f,\@exp);
 }
 
@@ -113,8 +116,8 @@ sub dotest {
 	$zip->addString('Bar!', 'onedirlongername-blah/bar.txt');
 	$zip->addString('Quz!', 'onedirlongername-blah/quz.txt');
 	$zip->writeToFileNamed("$f")==AZ_OK or die "zip error";
-	my @exp = qw{ onedirlongername-blah/ onedirlongername-blah/foo.txt
-		onedirlongername-blah/bar.txt onedirlongername-blah/quz.txt };
+	my @exp = ( 'onedirlongername-blah'.$SEP, catfile('onedirlongername-blah','foo.txt'),
+		catfile('onedirlongername-blah','bar.txt'), catfile('onedirlongername-blah','quz.txt') );
 	dotest($f,\@exp);
 }
 
@@ -125,8 +128,8 @@ sub dotest {
 	$zip->addString('Bar!', 'onedirshortername/bar.txt');
 	$zip->addString('Quz!', 'onedirshortername/quz.txt');
 	$zip->writeToFileNamed("$f")==AZ_OK or die "zip error";
-	my @exp = qw{ onedirshortername-blah/ onedirshortername-blah/foo.txt
-		onedirshortername-blah/bar.txt onedirshortername-blah/quz.txt };
+	my @exp = ( 'onedirshortername-blah'.$SEP, catfile('onedirshortername-blah','foo.txt'),
+		catfile('onedirshortername-blah','bar.txt'), catfile('onedirshortername-blah','quz.txt') );
 	dotest($f,\@exp);
 }
 
@@ -137,8 +140,8 @@ sub dotest {
 	$zip->addString('Bar!', 'hellooneworld/bar.txt');
 	$zip->addString('Quz!', 'hellooneworld/quz.txt');
 	$zip->writeToFileNamed("$f")==AZ_OK or die "zip error";
-	my @exp = qw{ onedirdifferentname/ onedirdifferentname/foo.txt
-		onedirdifferentname/bar.txt onedirdifferentname/quz.txt };
+	my @exp = ( 'onedirdifferentname'.$SEP, catfile('onedirdifferentname','foo.txt'),
+		catfile('onedirdifferentname','bar.txt'), catfile('onedirdifferentname','quz.txt') );
 	dotest($f,\@exp);
 }
 
@@ -149,7 +152,8 @@ sub dotest {
 	$tar->add_data('bar.txt', 'Bar!');
 	$tar->add_data('quz.txt', 'Quz!');
 	$tar->write("$f", COMPRESS_GZIP, 'testtgz') or die "tar error: ".$tar->error;
-	my @exp = qw{ testtgz/ testtgz/foo.txt testtgz/bar.txt testtgz/quz.txt };
+	my @exp = ( 'testtgz'.$SEP, catfile('testtgz','foo.txt'),
+		catfile('testtgz','bar.txt'), catfile('testtgz','quz.txt') );
 	dotest($f,\@exp);
 }
 
@@ -160,7 +164,8 @@ sub dotest {
 	$tar->add_data('bar.txt', 'Bar!');
 	$tar->add_data('quz.txt', 'Quz!');
 	$tar->write("$f", COMPRESS_BZIP, 'testtbz2') or die "tar error: ".$tar->error;
-	my @exp = qw{ testtbz2/ testtbz2/foo.txt testtbz2/bar.txt testtbz2/quz.txt };
+	my @exp = ( 'testtbz2'.$SEP, catfile('testtbz2','foo.txt'),
+		catfile('testtbz2','bar.txt'), catfile('testtbz2','quz.txt') );
 	dotest($f,\@exp);
 }
 
@@ -176,7 +181,8 @@ sub dotest {
 	chdir($tmpwork) or die "chdir $tmpwork: $!";
 	my $dummy = run '7z', 'a', $f, 'test7z', {fail_on_stderr=>1};
 
-	my @exp = qw{ test7z/ test7z/foo.txt test7z/bar.txt test7z/quz.txt };
+	my @exp = ( 'test7z'.$SEP, catfile('test7z','foo.txt'),
+		catfile('test7z','bar.txt'), catfile('test7z','quz.txt') );
 	dotest($f,\@exp);
 }
 
@@ -206,10 +212,13 @@ sub dotest {
 	$zip2->addFile("$inner", 'eight/ten.zip');
 	$zip2->writeToFileNamed("$f2")==AZ_OK or die "zip error";
 
-	my @exp = qw{ one.txt two/ two/three.txt four.zip four/ four/five.txt
-		four/four/ four/four/six.txt four/four/seven.txt two/eight.zip
-		two/eight/ two/eight/nine.txt two/eight/ten.zip two/eight/ten/
-		two/eight/ten/eleven.txt two/eight/ten/twelve.txt };
+	my @exp = ( catfile('one.txt'), 'two'.$SEP, catfile('two','three.txt'),
+		catfile('four.zip'), 'four'.$SEP, catfile('four','five.txt'),
+		catfile('four','four').$SEP, catfile('four','four','six.txt'),
+		catfile('four','four','seven.txt'), catfile('two','eight.zip'),
+		catfile('two','eight').$SEP, catfile('two','eight','nine.txt'),
+		catfile('two','eight','ten.zip'), catfile('two','eight','ten').$SEP,
+		catfile('two','eight','ten','eleven.txt'), catfile('two','eight','ten','twelve.txt') );
 
 	dotest($recur,\@exp,['--recursive']);
 }
@@ -221,7 +230,8 @@ sub dotest {
 	$zip->addString(join("\n", 1..10), 'verifyme/bar.txt');
 	$zip->addString('Quz!', 'verifyme/quz.txt');
 	$zip->writeToFileNamed("$f")==AZ_OK or die "zip error";
-	my @exp = qw{ verifyme/ verifyme/foo.txt verifyme/bar.txt verifyme/quz.txt };
+	my @exp = ( 'verifyme'.$SEP, catfile('verifyme','foo.txt'),
+		catfile('verifyme','bar.txt'), catfile('verifyme','quz.txt') );
 	dotest($f,\@exp);
 	my $targ = $_cur_targ->subdir('verifyme');
 

@@ -66,22 +66,27 @@ scripts/git-find-repos "$tmp" | scripts/git-logs-range -a "$after" | diff -u "$t
 mkdir "$work/subdir"
 printf '%s\n%s' "$work/subdir" "$work" | scripts/git-logs-range -a "$after" | diff -u "$tmp/expected" -
 
-# A newline in the second repository's name must survive both arguments and NUL-delimited input.
-bare="$tmp/"$'z\nbare.git'
+# Check that whitespace survives both arguments and NUL-delimited input.
+# Windows disallows newlines in filenames, so use a space there.
+case $OSTYPE in
+    msys|cygwin) bare_name='z bare.git' ;;
+    *) bare_name=$'z\nbare.git' ;;
+esac
+bare="$tmp/$bare_name"
 git clone -q --bare "$work" "$bare"
 # Insert exactly one separator between the two matching repositories.
 {
     printf '\n%s\n\n' '--------------------------------------------------------------------------------'
-    printf '# Git Logs for Repository "z\nbare.git"\n\n'
+    printf '# Git Logs for Repository "%s"\n\n' "$bare_name"
     git --no-pager -C "$bare" log "${log_opts[@]}" -2
 } >> "$tmp/expected"
 # Relative arguments refer to the starting directory and take precedence over stdin.
 (
     script=$PWD/scripts/git-logs-range
     cd -- "$work"
-    "$script" -a "$after" . ../empty ../old.git "../${bare##*/}///" <<< .
+    "$script" -a "$after" . ../empty ../old.git "../$bare_name///" <<< .
 ) | diff -u "$tmp/expected" -
-# Sort the discovered paths to reproduce the same order without splitting the multiline name.
+# Sort the discovered paths to reproduce the same order without splitting names.
 scripts/git-find-repos -0 "$tmp" | sort -z | scripts/git-logs-range -0 -a "$after" | diff -u "$tmp/expected" -
 # Accept -0 after the date option when reading paths directly from find.
 find "$work" "$bare" -maxdepth 0 -print0 | scripts/git-logs-range -a "$after" -0 | diff -u "$tmp/expected" -

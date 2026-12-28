@@ -37,7 +37,7 @@ sub runit {
 	my @args = @_;
 	my $o = ref $args[-1] eq 'HASH' ? pop @args : {};
 	state $UUT = dir($FindBin::Bin)->parent->file('scripts','csvmerge');
-	my $out = run( $UUT, @args, { fail_on_stderr=>1,
+	my $out = run( $^X, $UUT, @args, { fail_on_stderr=>1,
 		show_cmd=>Test::More->builder->output, %$o } );
 	die "unepxected output: ".explain($out) if length $out;
 	return 1;
